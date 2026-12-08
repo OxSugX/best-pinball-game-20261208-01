@@ -66,7 +66,9 @@ export function stageShot(name, world) {
     simulate(world, 2, FLIP_Y, 0.7);
     for (let index = 0; index < 5; index += 1) world.lightTarget(index);
     world.state.bannerTimer = 30;
-    simulate(world, 1.5, FLIP_Y, 0.7);
+    // Fireworks live 0.9-1.6 s from the fifth lamp, so the settle must stay
+    // well inside that: a longer run lets them die before the frame is drawn.
+    simulate(world, 0.2, FLIP_Y, 0.7);
     return { screen: SCREEN_PLAY, best: world.state.score };
   }
   if (name === 'end') {

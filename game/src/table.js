@@ -364,6 +364,19 @@ export function createWorld(random) {
         if (unlit !== -1) state.lamps[unlit] = true;
         showBanner('SKILL SHOT +25.000', 2.0);
         events.value |= EVENT_SKILL;
+        // A skill shot that lights the fifth lamp completes the mission ladder
+        // exactly as lightTarget() does: jackpot lit, second ball, banner and
+        // fireworks. Without this the jackpot could never light from a skill
+        // shot. No extra points here: the skill shot stays +25.000 flat.
+        if (unlit !== -1 && state.lamps.every((lit) => lit)) {
+          state.jackpotLit = true;
+          if (state.balls.length < 2) {
+            state.balls.push(newBall(270, 190, 60, 140));
+          }
+          showBanner('MULTIBALL — JACKPOT 100.000', 2.5);
+          spawnFireworks();
+          events.value |= EVENT_MULTIBALL;
+        }
       }
     }
   }
