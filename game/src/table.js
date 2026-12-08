@@ -346,7 +346,7 @@ export function createWorld(random) {
         registerComboHit();
         events.value |= EVENT_ORBIT;
       }
-      if (state.orbitCool[1] <= 0 && ball.x > 480 && ball.x < 502 && ball.y > 340 && ball.y < 560) {
+      if (state.orbitCool[1] <= 0 && ball.x > 440 && ball.x < 470 && ball.y > 340 && ball.y < 560) {
         state.orbitCool[1] = ORBIT.cooldown;
         addScore(ORBIT.points);
         registerComboHit();
